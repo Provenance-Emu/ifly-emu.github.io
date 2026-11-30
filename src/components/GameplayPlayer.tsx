@@ -11,11 +11,13 @@ export default function GameplayPlayer({clip, label}: {clip: Clip; label: string
   const [playing, setPlaying] = useState(false);
   const [muted, setMuted] = useState(true);
 
+  const [failedSource, setFailedSource] = useState<string | null>(null);
+
   function startPreview(event: React.PointerEvent) {
     if (event.pointerType !== 'mouse' || manual.current ||
         !window.matchMedia('(any-hover: hover) and (prefers-reduced-motion: no-preference)').matches) return;
     const player = video.current;
-    if (!player || !player.paused) return;
+    if (!player || player.error || !player.paused) return;
     hovering.current = true;
     player.muted = true;
     setMuted(true);
@@ -51,21 +53,27 @@ export default function GameplayPlayer({clip, label}: {clip: Clip; label: string
 
   return (
     <div className="relative overflow-hidden rounded-2xl bg-black" onPointerEnter={startPreview} onPointerLeave={stopPreview} onPointerCancel={stopPreview}>
-      <video ref={video} muted playsInline preload="none" poster={clip.poster}
+      <video ref={video} src={clip.src} onError={() => setFailedSource(clip.src)} muted playsInline preload="none" poster={clip.poster}
         width={clip.width} height={clip.height} aria-label={label}
         className="block h-auto w-full" style={{aspectRatio: `${clip.width} / ${clip.height}`}}
         onPlay={() => setPlaying(true)} onPause={() => setPlaying(false)}
         onEnded={() => setPlaying(false)}>
-        <source src={clip.src} type="video/mp4" />
         <a href={clip.src}>Download the gameplay video</a>
       </video>
       <div className="absolute inset-x-3 bottom-3 flex justify-between gap-2">
-        <button type="button" className={buttonStyle} onClick={togglePlayback} aria-label={`${playing ? 'Pause' : 'Play'} ${label}`}>
-          {playing ? 'Pause' : '▶ Play'}
-        </button>
-        <button type="button" className={buttonStyle} onClick={toggleSound} aria-label={`${muted ? 'Unmute' : 'Mute'} ${label}`}>
-          {muted ? 'Sound off' : 'Sound on'}
-        </button>
+        {failedSource === clip.src ? (
+          <div className="rounded-xl bg-black/90 px-4 py-3 text-sm text-white" role="status">
+            This clip couldn’t play.{' '}
+            <a className="font-semibold underline" href={clip.src}>Open the video file</a>
+          </div>
+        ) : <>
+          <button type="button" className={buttonStyle} onClick={togglePlayback} aria-label={`${playing ? 'Pause' : 'Play'} ${label}`}>
+            {playing ? 'Pause' : '▶ Play'}
+          </button>
+          <button type="button" className={buttonStyle} onClick={toggleSound} aria-label={`${muted ? 'Unmute' : 'Mute'} ${label}`}>
+            {muted ? 'Sound off' : 'Sound on'}
+          </button>
+        </>}
       </div>
     </div>
   );

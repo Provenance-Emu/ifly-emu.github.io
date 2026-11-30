@@ -6,6 +6,7 @@ import GradientButton from '@/components/ui/GradientButton';
 import DownloadSection from '@/components/DownloadSection';
 import SocialButton, { DiscordIcon, XIcon, BmcIcon, PatreonIcon } from '@/components/SocialButton';
 import FeatureSpotlight from '@/components/FeatureSpotlight';
+import PreviewMedia from '@/components/PreviewMedia';
 import VideoShowcase from '@/components/VideoShowcase';
 import { galleryGroups } from '@/data/gallery';
 
@@ -19,37 +20,48 @@ export default function Home() {
   return (
     <div className="min-h-screen bg-ink">
 
-      <SharedMediaHero
-        brand="fly"
-        title="Dreamcast, in your hands."
-        description="Play Dreamcast, NAOMI, NAOMI 2, and Atomiswave on iPhone, iPad, and Apple TV."
-        primary={{ src: '/video/hero/gravity-wave.mp4', poster: '/video/hero/gravity-wave.webp', label: 'Gravity Wave · Dreamcast', width: 576, height: 432 }}
-        companion={{ src: '/video/hero/live-vmu.mp4', poster: '/video/hero/live-vmu.webp', label: 'Live VMU · Apple Watch', width: 416, height: 496 }}
-        detail="Apple Watch VMU is a Plus feature in the App Store edition."
-        actions={<>
-          <GradientButton href="/testflight/">TestFlight Beta</GradientButton>
-          <GradientButton href="/downloads/" variant="outline">Download IPA</GradientButton>
-        </>}
-      />
+      <PreviewMedia>
+        <SharedMediaHero
+          brand="fly"
+          title="Dreamcast, in your hands."
+          description="Play Dreamcast, NAOMI, NAOMI 2, and Atomiswave on iPhone, iPad, and Apple TV."
+          primary={{ src: '/video/hero/gravity-wave.mp4', poster: '/video/hero/gravity-wave.webp', label: 'Gravity Wave · Dreamcast', width: 576, height: 432 }}
+          companion={{ src: '/video/hero/live-vmu.mp4', poster: '/video/hero/live-vmu.webp', label: 'Live VMU · Apple Watch', width: 416, height: 496 }}
+          detail="Apple Watch VMU is a Plus feature in the App Store edition."
+          actions={<>
+            <GradientButton href="/testflight/">TestFlight Beta</GradientButton>
+            <GradientButton href="/downloads/" variant="outline">Download IPA</GradientButton>
+          </>}
+        />
 
-      {/* Stats row — reads as part of the hero, so it stays tight to it */}
-      <Section spacing="tight">
-        <div className="max-w-2xl mx-auto grid grid-cols-2 sm:grid-cols-4 gap-3">
-          {([
-            ['JIT-Free', 'Full Speed'],
-            ['1K+', 'Metal Shaders'],
-            ['3', 'Platforms'],
-            ['Free', 'Open Source'],
-          ] as const).map(([value, label]) => (
-            <div key={label} className="text-center py-5 px-2 card-glass card-static">
-              <div className="text-2xl font-black tracking-tight text-orange-400">{value}</div>
-              <div className="text-xs font-semibold text-gray-400 mt-1.5 uppercase tracking-[0.14em]">{label}</div>
-            </div>
-          ))}
-        </div>
-      </Section>
+        {/* Stats row — reads as part of the hero, so it stays tight to it */}
+        <Section spacing="tight">
+          <div className="max-w-2xl mx-auto grid grid-cols-2 sm:grid-cols-4 gap-3">
+            {([
+              ['JIT-Free', 'Full Speed'],
+              ['1K+', 'Metal Shaders'],
+              ['3', 'Platforms'],
+              ['Free', 'Open Source'],
+            ] as const).map(([value, label]) => (
+              <div key={label} className="text-center py-5 px-2 card-glass card-static">
+                <div className="text-2xl font-black tracking-tight text-orange-400">{value}</div>
+                <div className="text-xs font-semibold text-gray-400 mt-1.5 uppercase tracking-[0.14em]">{label}</div>
+              </div>
+            ))}
+          </div>
+        </Section>
 
-      <VideoShowcase />
+        <video
+          data-reel
+          aria-label="iFly in action: game library, themes, gameplay, live VMU, save states and video settings"
+          className="block h-auto w-full bg-black"
+          src="/video/showreel/ifly-in-play.mp4"
+          poster="/video/showreel/ifly-in-play.jpg"
+          width={1200} height={480}
+          preload="none" muted playsInline controls loop
+        />
+        <VideoShowcase />
+      </PreviewMedia>
 
       {/* Download Section */}
       <DownloadSection className="py-16 md:py-24" />

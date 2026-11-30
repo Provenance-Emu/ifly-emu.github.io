@@ -51,15 +51,6 @@ export default function Home() {
           </div>
         </Section>
 
-        <video
-          data-reel
-          aria-label="iFly in action: game library, themes, gameplay, live VMU, save states and video settings"
-          className="block h-auto w-full bg-black"
-          src="/video/showreel/ifly-in-play.mp4"
-          poster="/video/showreel/ifly-in-play.jpg"
-          width={1200} height={480}
-          preload="none" muted playsInline controls loop
-        />
         <VideoShowcase />
       </PreviewMedia>
 

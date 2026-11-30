@@ -21,7 +21,7 @@ export default function PreviewMedia({ children }: { children: ReactNode }) {
     const warm = () => {
       for (const video of videos) {
         if (!video.paused) continue;
-        const eligible = canWarm() && near.has(video) && (hover.matches || video.hasAttribute('data-reel'));
+        const eligible = canWarm() && near.has(video) && hover.matches;
         // Without a network estimate (including Safari), let the browser fetch just the header.
         video.preload = eligible ? (connection?.effectiveType || connection?.downlink ? 'auto' : 'metadata') : 'none';
       }
@@ -34,29 +34,6 @@ export default function PreviewMedia({ children }: { children: ReactNode }) {
       }
       if (document.readyState === 'complete') warm();
     }, { rootMargin: '160px' });
-
-    const reel = root.current?.querySelector<HTMLVideoElement>('video[data-reel]');
-    let startedReel = false;
-    let reelInView = false;
-    const updateReel = () => {
-      if (!reel) return;
-      if (!reelInView || document.hidden) {
-        reel.pause();
-      } else if (!startedReel && canWarm() && document.readyState === 'complete') {
-        startedReel = true;
-        void reel.play().catch(() => {}); // Native controls remain available if autoplay is blocked.
-      }
-    };
-    const reelObserver = new IntersectionObserver(([entry]) => {
-      reelInView = entry.intersectionRatio >= 0.5;
-      updateReel();
-    }, { threshold: 0.5 });
-    if (reel) {
-      reelObserver.observe(reel);
-      // After a manual start or pause, scrolling must never restart the reel.
-      reel.addEventListener('play', rememberStart);
-    }
-    function rememberStart() { startedReel = true; }
 
     for (const video of videos) {
       observer.observe(video);
@@ -91,26 +68,19 @@ export default function PreviewMedia({ children }: { children: ReactNode }) {
     }
     const update = () => {
       if (document.readyState === 'complete') warm();
-      updateReel();
-    };
-    const preferencesChanged = () => {
-      if (!canWarm()) reel?.pause();
-      update();
     };
     window.addEventListener('load', update);
     document.addEventListener('visibilitychange', update);
-    motion.addEventListener('change', preferencesChanged);
-    hover.addEventListener('change', preferencesChanged);
-    connection?.addEventListener('change', preferencesChanged);
+    motion.addEventListener('change', update);
+    hover.addEventListener('change', update);
+    connection?.addEventListener('change', update);
     return () => {
       observer.disconnect();
-      reelObserver.disconnect();
-      reel?.removeEventListener('play', rememberStart);
       window.removeEventListener('load', update);
       document.removeEventListener('visibilitychange', update);
-      motion.removeEventListener('change', preferencesChanged);
-      hover.removeEventListener('change', preferencesChanged);
-      connection?.removeEventListener('change', preferencesChanged);
+      motion.removeEventListener('change', update);
+      hover.removeEventListener('change', update);
+      connection?.removeEventListener('change', update);
       cleanups.forEach(cleanup => cleanup());
     };
   }, []);

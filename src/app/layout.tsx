@@ -142,7 +142,7 @@ export default function RootLayout({
           Skip to main content
         </a>
         <Navigation />
-        <main id="main-content">
+        <main id="main-content" tabIndex={-1} className="scroll-mt-20">
           {children}
         </main>
         <Footer />

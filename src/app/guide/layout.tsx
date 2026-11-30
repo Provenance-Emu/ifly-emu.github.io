@@ -40,18 +40,20 @@ export default function GuideLayout({ children }: { children: React.ReactNode })
           <article className="max-w-none">{children}</article>
 
           {(prev || next) && (
-            <div className="mt-12 flex items-center justify-between gap-4 border-t border-white/10 pt-6">
-              {prev ? (
-                <Link href={prev.href} className="text-sm text-gray-400 hover:text-orange-300">
-                  ← {prev.label}
+            <nav aria-label="Guide chapters" className="mt-12 grid gap-3 border-t border-white/10 pt-6 sm:grid-cols-2">
+              {prev && (
+                <Link href={prev.href} rel="prev" className="rounded-lg border border-white/10 px-4 py-3 hover:bg-white/5 focus-visible:outline-orange-400">
+                  <span className="block text-xs text-gray-400">Previous chapter</span>
+                  <span className="font-medium text-orange-300">{prev.label}</span>
                 </Link>
-              ) : <span />}
-              {next ? (
-                <Link href={next.href} className="text-sm text-gray-400 hover:text-orange-300">
-                  {next.label} →
+              )}
+              {next && (
+                <Link href={next.href} rel="next" className="rounded-lg border border-white/10 px-4 py-3 hover:bg-white/5 focus-visible:outline-orange-400 sm:col-start-2 sm:text-right">
+                  <span className="block text-xs text-gray-400">Next chapter</span>
+                  <span className="font-medium text-orange-300">{next.label}</span>
                 </Link>
-              ) : <span />}
-            </div>
+              )}
+            </nav>
           )}
         </div>
       </div>

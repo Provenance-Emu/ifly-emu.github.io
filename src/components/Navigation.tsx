@@ -2,7 +2,7 @@
 
 import Link from 'next/link';
 import { usePathname } from 'next/navigation';
-import { useState } from 'react';
+import { useRef, useState } from 'react';
 
 const navItems = [
   { href: '/',            label: 'Home' },
@@ -29,6 +29,8 @@ const Navigation = () => {
   const pathname = usePathname();
   const [menuOpen, setMenuOpen] = useState(false);
 
+  const menuButton = useRef<HTMLButtonElement>(null);
+
   // Normalize both to have trailing slash (except root which is already '/')
   const normalizedPath = pathname === '/' ? '/' : (pathname.endsWith('/') ? pathname : `${pathname}/`);
 
@@ -50,7 +52,17 @@ const Navigation = () => {
     }`;
 
   return (
-    <nav aria-label="Main navigation" className="sticky top-0 z-50 border-b border-white/10 bg-ink/80 text-white backdrop-blur-md">
+    <nav
+      aria-label="Main navigation"
+      onKeyDown={event => {
+        if (event.key === 'Escape' && menuOpen && menuButton.current?.getClientRects().length) {
+          setMenuOpen(false);
+          menuButton.current.focus();
+          event.stopPropagation();
+        }
+      }}
+      className="sticky top-0 z-50 border-b border-white/10 bg-ink/80 text-white backdrop-blur-md"
+    >
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
         <div className="flex items-center justify-between h-16">
 
@@ -71,7 +83,9 @@ const Navigation = () => {
           {/* Hamburger button */}
           <button
             className="lg:hidden p-2 rounded-md text-gray-400 hover:text-white hover:bg-gray-700 focus:outline-none focus-visible:ring-2 focus-visible:ring-white focus-visible:ring-offset-2 focus-visible:ring-offset-gray-900"
-            aria-label="Toggle menu"
+            ref={menuButton}
+            aria-label={menuOpen ? 'Close navigation menu' : 'Open navigation menu'}
+            aria-controls={menuOpen ? 'mobile-navigation-links' : undefined}
             aria-expanded={menuOpen}
             onClick={() => setMenuOpen(prev => !prev)}
           >
@@ -90,7 +104,7 @@ const Navigation = () => {
 
       {/* Mobile menu */}
       {menuOpen && (
-        <div className="lg:hidden max-h-[calc(100dvh-4rem)] overflow-y-auto border-t border-white/10 bg-ink/95 px-4 py-3 space-y-1">
+        <div id="mobile-navigation-links" className="lg:hidden max-h-[calc(100dvh-4rem)] overflow-y-auto border-t border-white/10 bg-ink/95 px-4 py-3 space-y-1">
           {navItems.map(item => (
             <Link
               key={item.href}

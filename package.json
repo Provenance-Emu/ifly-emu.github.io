@@ -24,7 +24,7 @@
   },
   "dependencies": {
     "@provenance-emu/web-media": "file:vendor/provenance-emu-web-media-0.1.0.tgz",
-    "next": "16.4.6",
+    "next": "16.5.0",
     "plist": "^5.1.2",
     "react": "^19.3.1",
     "react-dom": "^19.3.1"

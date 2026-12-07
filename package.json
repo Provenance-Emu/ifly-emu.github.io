@@ -38,8 +38,8 @@
     "@types/react-dom": "^19",
     "@typescript/native": "npm:typescript@7.0.2",
     "eslint": "^10",
-    "eslint-config-next": "16.4.6",
-    "sharp": "^0.35.5",
+    "eslint-config-next": "16.5.0",
+    "sharp": "^0.35.6",
     "tailwindcss": "^4",
     "typescript": "npm:@typescript/typescript6@6.0.3"
   }

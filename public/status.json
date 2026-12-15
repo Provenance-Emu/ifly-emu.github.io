@@ -1,16 +1,16 @@
 {
-  "last_updated": "2026-12-14T08:07:14Z",
-  "run_url": "https://github.com/Provenance-Emu/ifly-emu.github.io/actions/runs/49240275460",
+  "last_updated": "2026-12-15T03:04:20Z",
+  "run_url": "https://github.com/Provenance-Emu/ifly-emu.github.io/actions/runs/49451258600",
   "html_check": {
     "passed": true,
     "error_count": 0
   },
   "lighthouse": {
-    "performance": 85,
+    "performance": 100,
     "accessibility": 100,
     "best_practices": 100,
     "seo": 100,
-    "report_url": "https://storage.googleapis.com/lighthouse-infrastructure.appspot.com/reports/1797235433426-34870.report.html"
+    "report_url": "https://storage.googleapis.com/lighthouse-infrastructure.appspot.com/reports/1797303580143-55568.report.html"
   },
   "observatory": {
     "grade": "D",

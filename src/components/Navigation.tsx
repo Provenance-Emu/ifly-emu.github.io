@@ -11,6 +11,7 @@ const navItems = [
   { href: '/guide/',      label: 'Guide' },
   { href: '/features/',   label: 'Features' },
   { href: '/plus/',       label: 'Plus' },
+  { href: '/blog/',       label: 'Blog' },
   { href: '/about/',      label: 'About' },
   { href: '/support/',    label: 'Support' },
   { href: '/donate/',     label: 'Donate' },

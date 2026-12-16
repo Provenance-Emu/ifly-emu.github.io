@@ -2,11 +2,17 @@ import type { Metadata } from 'next';
 import Link from 'next/link';
 import PageHeader from '@/components/ui/PageHeader';
 import { BLOG_POSTS, formatPostDate, SITE_URL } from '@/data/blog';
+import { SHARE_IMAGE } from '@/components/blog/BlogArticle';
+
+const DESCRIPTION =
+  'Development updates on iFly, the Dreamcast, NAOMI and Atomiswave emulator for iPhone, iPad and Apple TV.';
 
 export const metadata: Metadata = {
   title: 'Blog',
-  description: 'Development updates on iFly, the Dreamcast, NAOMI and Atomiswave emulator for iPhone, iPad and Apple TV.',
+  description: DESCRIPTION,
   alternates: { canonical: `${SITE_URL}/blog/` },
+  openGraph: { url: `${SITE_URL}/blog/`, title: 'iFly blog', description: DESCRIPTION, images: [SHARE_IMAGE] },
+  twitter: { card: 'summary_large_image', title: 'iFly blog', description: DESCRIPTION, images: [SHARE_IMAGE.url] },
 };
 
 export default function BlogIndex() {

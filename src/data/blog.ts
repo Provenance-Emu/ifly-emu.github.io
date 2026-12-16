@@ -15,7 +15,7 @@ export const BLOG_POSTS: BlogPost[] = [
     slug: 'december-2026-update',
     title: 'December update: nearby sharing on ContinuityKit 2.0, a cheaper Room Light',
     description:
-      'iFly moved nearby library sharing to ContinuityKit 2.0, cut Room Light from about 32 to 6 bytes per pixel of render targets, and fixed four Sentry crashes and hangs.',
+      'iFly moved nearby library sharing to ContinuityKit 2.0, cut Room Light from about 32 to 6 bytes per pixel of render targets, and fixed five Sentry crashes and hangs.',
     date: '2026-12-16',
     author: 'Joe Mattiello',
   },

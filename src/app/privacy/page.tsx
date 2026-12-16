@@ -2,7 +2,7 @@ import type { Metadata } from "next";
 import PageHeader from '@/components/ui/PageHeader';
 
 export const metadata: Metadata = {
-  title: "Privacy Policy - iFly",
+  title: "Privacy Policy",
   description:
     "iFly does not collect personally identifiable information. Anonymous crash reports and usage analytics are opt-out. iCloud and local network features are user-controlled.",
   alternates: { canonical: 'https://ifly-emu.com/privacy/' },

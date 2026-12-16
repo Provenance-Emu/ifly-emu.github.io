@@ -7,6 +7,7 @@
     "dev:port": "next dev --turbopack --port",
     "dev:debug": "NODE_OPTIONS='--inspect' next dev --turbopack",
     "build": "next build --turbopack",
+    "postbuild": "node scripts/generate-seo.mjs out",
     "build:analyze": "ANALYZE=true next build --turbopack",
     "start": "next start",
     "start:port": "next start --port",

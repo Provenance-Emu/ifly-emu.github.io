@@ -46,7 +46,7 @@ No test suite exists in this project.
 
 ### SEO
 
-Every page exports a `metadata` object with `title`, `description`, and `alternates.canonical`. The layout (`src/app/layout.tsx`) provides the global default with `metadataBase`, OpenGraph, Twitter card, and JSON-LD `SoftwareApplication` schema. `sitemap.ts` and `robots.ts` auto-generate `/sitemap.xml` and `/robots.txt` — both need `export const dynamic = 'force-static'` for the static export.
+Every page exports a `metadata` object with `title`, `description`, and `alternates.canonical`. The layout (`src/app/layout.tsx`) provides the global default with `metadataBase`, OpenGraph, Twitter card, and JSON-LD `SoftwareApplication` schema. `robots.ts` generates `/robots.txt` (needs `export const dynamic = 'force-static'`). `/sitemap.xml`, `/llms.txt` and `/llms-full.txt` are written into `out/` after the build by `scripts/generate-seo.mjs` (the `postbuild` script, and a step in `deploy.yml`): it lists every built page, so a new page needs no manifest edit, and it leaves out any page whose metadata sets `robots: { index: false }`. Give each page a real `title` and `description`, because they become its llms.txt entry.
 
 ### Security Headers
 

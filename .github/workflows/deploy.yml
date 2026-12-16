@@ -55,6 +55,9 @@ jobs:
       - name: Build with Next.js
         run: npx next build
 
+      - name: Generate sitemap.xml and llms.txt
+        run: node scripts/generate-seo.mjs out
+
       - name: Write build SHA
         run: echo "${{ github.sha }}" > ./out/build-sha.txt
 

@@ -1,5 +1,6 @@
 import { MetadataRoute } from 'next'
 import { execSync } from 'child_process'
+import { BLOG_POSTS } from '@/data/blog'
 
 export const dynamic = 'force-static'
 
@@ -32,6 +33,8 @@ export default function sitemap(): MetadataRoute.Sitemap {
     { url: `${base}/compare/ifly-vs-flycast/`,     changeFrequency: 'monthly', priority: 0.6, lastModified: lastModifiedFor('src/app/compare/ifly-vs-flycast/page.tsx') },
     { url: `${base}/compare/ifly-vs-provenance/`,  changeFrequency: 'monthly', priority: 0.6, lastModified: lastModifiedFor('src/app/compare/ifly-vs-provenance/page.tsx') },
     { url: `${base}/plus/`,      changeFrequency: 'monthly', priority: 0.8, lastModified: lastModifiedFor('src/app/plus/page.tsx') },
+    { url: `${base}/blog/`,      changeFrequency: 'weekly',  priority: 0.7, lastModified: lastModifiedFor('src/data/blog.ts') },
+    ...BLOG_POSTS.map((p) => ({ url: `${base}/blog/${p.slug}/`, changeFrequency: 'monthly' as const, priority: 0.6, lastModified: lastModifiedFor(`src/app/blog/${p.slug}/page.tsx`) })),
     { url: `${base}/about/`,     changeFrequency: 'monthly', priority: 0.7, lastModified: lastModifiedFor('src/app/about/page.tsx') },
     { url: `${base}/support/`,   changeFrequency: 'monthly', priority: 0.6, lastModified: lastModifiedFor('src/app/support/page.tsx') },
     { url: `${base}/controllers/`, changeFrequency: 'monthly', priority: 0.5, lastModified: lastModifiedFor('src/app/controllers/page.tsx') },

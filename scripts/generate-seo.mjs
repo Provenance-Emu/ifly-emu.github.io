@@ -86,11 +86,17 @@ for (const file of htmlFiles(outDir)) {
   const url = SITE.base + route
   const canonical = attr(html, /<link[^>]+rel="canonical"[^>]+href="([^"]+)"/i)
   if (canonical && canonical.replace(/\/$/, '') !== url.replace(/\/$/, '')) continue
+  const description = decode(attr(html, /<meta[^>]+name="description"[^>]+content="([^"]*)"/i))
+  if (!description) {
+    // Stray HTML copied from public/ (generator leftovers and the like), not a site page.
+    console.warn(`generate-seo: skipping ${rel}: no meta description`)
+    continue
+  }
   pages.push({
     route,
     url,
     title: decode(attr(html, /<title>([\s\S]*?)<\/title>/i)),
-    description: decode(attr(html, /<meta[^>]+name="description"[^>]+content="([^"]*)"/i)),
+    description,
     text: textOf(html),
     lastmod: lastmod(route),
   })

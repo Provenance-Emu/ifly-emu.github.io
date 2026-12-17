@@ -52,6 +52,13 @@ jobs:
           GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
           RELEASES_REPO: ${{ vars.RELEASES_REPO || 'JoeMatt/iFly-releases' }}
 
+      # Home page "Open source" section. Never fails the job: on any error it
+      # keeps the committed snapshot in src/data/github-feed.json.
+      - name: Fetch GitHub activity snapshot
+        run: node scripts/fetch-github-feed.mjs
+        env:
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+
       - name: Build with Next.js
         run: npx next build
 

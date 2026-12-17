@@ -1,5 +1,7 @@
 import type { Metadata } from "next";
 import "./globals.css";
+import "@/components/redesign/reveal.css";
+import RevealObserver from "@/components/redesign/RevealObserver";
 import Navigation from "@/components/Navigation";
 import Footer from "@/components/Footer";
 
@@ -146,6 +148,7 @@ export default function RootLayout({
           {children}
         </main>
         <Footer />
+        <RevealObserver />
       </body>
     </html>
   );

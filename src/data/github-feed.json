@@ -1,0 +1,42 @@
+{
+  "generatedAt": null,
+  "events": [],
+  "repos": [
+    {
+      "name": "Provenance",
+      "description": "The multi-system emulator frontend that iFly is built on.",
+      "url": "https://github.com/Provenance-Emu/Provenance",
+      "stars": null
+    },
+    {
+      "name": "flycast",
+      "description": "The Dreamcast, NAOMI and Atomiswave core, tuned for Apple platforms.",
+      "url": "https://github.com/Provenance-Emu/flycast",
+      "stars": null
+    },
+    {
+      "name": "SkinKit",
+      "description": "Controller skins: layouts, artwork and the touch engine.",
+      "url": "https://github.com/Provenance-Emu/SkinKit",
+      "stars": null
+    },
+    {
+      "name": "GamepadKit",
+      "description": "MFi, Xbox, PlayStation and Switch controller support.",
+      "url": "https://github.com/Provenance-Emu/GamepadKit",
+      "stars": null
+    },
+    {
+      "name": "PVSystems",
+      "description": "System definitions, BIOS lists and core metadata.",
+      "url": "https://github.com/Provenance-Emu/PVSystems",
+      "stars": null
+    },
+    {
+      "name": "libevmu",
+      "description": "The VMU emulation behind the live VMU and Apple Watch view.",
+      "url": "https://github.com/Provenance-Emu/libevmu",
+      "stars": null
+    }
+  ]
+}

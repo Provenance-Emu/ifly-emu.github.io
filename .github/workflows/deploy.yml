@@ -68,6 +68,9 @@ jobs:
       - name: Write build SHA
         run: echo "${{ github.sha }}" > ./out/build-sha.txt
 
+      - name: Externalize and validate homepage scripts
+        run: node scripts/externalize-home.mjs out
+
       - name: Upload artifact
         uses: actions/upload-pages-artifact@v5
         with:

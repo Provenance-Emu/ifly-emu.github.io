@@ -67,23 +67,16 @@ export const metadata: Metadata = {
 // HSTS and X-Frame-Options still require HTTP headers and must be set at the CDN layer
 // (e.g. Cloudflare). See: https://developer.mozilla.org/en-US/observatory/analyze?host=ifly-emu.com
 //
-// script-src MUST keep 'unsafe-inline'. Next's App Router bootstraps hydration
-// from inline `self.__next_f.push(...)` tags, and a static export has no server
-// to mint a nonce (hashes are useless — the payload changes every build). This
-// meta tag lands at ~byte 3.6k, well before the first inline script, so it does
-// govern them: without 'unsafe-inline' the RSC payload is blocked, React never
-// hydrates, and EVERY client component dies silently — the mobile menu, the FAQ
-// accordion, the TestFlight gate, the status dashboard. Pages still render, so
-// it looks fine; only interactivity is gone. That shipped once (fixed
-// 2026-08-09) and is invisible to the build, htmlproofer, and Lighthouse.
-// It costs Observatory points — that's why site-audit.yml's threshold is C.
+// Next emits inline Flight data on static routes. The Pages deploy step
+// externalizes the homepage bootstrap and Flight data before the stricter
+// Cloudflare homepage script policy applies. Other routes still need inline.
 const CSP = [
   "default-src 'self'",
-  "script-src 'self' 'unsafe-inline' https://www.googletagmanager.com",
+  "script-src 'self' https://static.cloudflareinsights.com 'unsafe-inline' https://www.googletagmanager.com",
   "style-src 'self' 'unsafe-inline'",
   "img-src 'self' data: https: blob:",
   "frame-src 'none'",
-  "connect-src 'self' https://www.google-analytics.com https://*.google-analytics.com https://*.analytics.google.com https://www.googletagmanager.com",
+  "connect-src 'self' https://cloudflareinsights.com https://www.google-analytics.com https://*.google-analytics.com https://*.analytics.google.com https://www.googletagmanager.com",
   "font-src 'self'",
   "object-src 'none'",
   "worker-src 'none'",

@@ -8,7 +8,7 @@ export default function PreviewMedia({ children }: { children: ReactNode }) {
   const root = useRef<HTMLDivElement>(null);
 
   useEffect(() => {
-    const videos = root.current?.querySelectorAll<HTMLVideoElement>('video[poster]');
+    const videos = root.current?.querySelectorAll<HTMLVideoElement>('video[poster], video[data-poster]');
     if (!videos?.length) return;
     const motion = matchMedia('(prefers-reduced-motion: no-preference)');
     const hover = matchMedia('(any-hover: hover)');
@@ -26,23 +26,31 @@ export default function PreviewMedia({ children }: { children: ReactNode }) {
         video.preload = eligible ? (connection?.effectiveType || connection?.downlink ? 'auto' : 'metadata') : 'none';
       }
     };
-    const observer = new IntersectionObserver(entries => {
-      for (const entry of entries) {
-        const video = entry.target as HTMLVideoElement;
-        if (entry.isIntersecting) near.add(video);
-        else near.delete(video);
-      }
-      if (document.readyState === 'complete') warm();
-    }, { rootMargin: '160px' });
-
-    for (const video of videos) {
-      observer.observe(video);
+    // preload="none" only defers video bytes. Keep offscreen posters and
+    // their background copies out of the initial request queue too.
+    function preparePoster(video: HTMLVideoElement) {
+      if (video.dataset.poster) video.poster = video.dataset.poster;
       // Keep the poster painted underneath while the browser switches from its native
       // poster to its video surface. Reveal the surface on the first presented frame.
       video.style.backgroundImage = 'url(' + JSON.stringify(video.poster) + ')';
       video.style.backgroundSize = 'contain';
       video.style.backgroundRepeat = 'no-repeat';
       video.style.backgroundPosition = 'center';
+    }
+    const observer = new IntersectionObserver(entries => {
+      for (const entry of entries) {
+        const video = entry.target as HTMLVideoElement;
+        if (entry.isIntersecting) {
+          if (!video.poster) preparePoster(video);
+          near.add(video);
+        } else near.delete(video);
+      }
+      if (document.readyState === 'complete') warm();
+    }, { rootMargin: '160px' });
+
+    for (const video of videos) {
+      observer.observe(video);
+      if (video.poster) preparePoster(video);
       let frame: number | undefined;
       let raf: number | undefined;
       const reveal = () => { video.style.objectPosition = ''; };

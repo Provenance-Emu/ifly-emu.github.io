@@ -1,5 +1,6 @@
 import SharedMediaHero from '@provenance-emu/web-media/hero';
 import MediaGallery from '@provenance-emu/web-media/gallery';
+import { preload } from 'react-dom';
 import type { Metadata } from 'next';
 import GradientButton from '@/components/ui/GradientButton';
 import DownloadSection from '@/components/DownloadSection';
@@ -43,7 +44,10 @@ const marqueeItems = screenshots('iphone', { featured: true })
     height: Math.round(item.height * Math.min(item.width, 640) / item.width),
   }));
 
+const heroPoster = '/video/hero/gravity-wave.webp';
+
 export default function Home() {
+  preload(heroPoster, { as: 'image', fetchPriority: 'high' });
   return (
     <div className="min-h-screen bg-[#0c0a09]">
 
@@ -52,7 +56,7 @@ export default function Home() {
           brand="fly"
           title="Dreamcast, in your hands."
           description="Play Dreamcast, NAOMI, NAOMI 2, and Atomiswave on iPhone, iPad, and Apple TV."
-          primary={{ src: '/video/hero/gravity-wave.mp4', poster: '/video/hero/gravity-wave.webp', label: 'Gravity Wave · Dreamcast', width: 576, height: 432 }}
+          primary={{ src: '/video/hero/gravity-wave.mp4', poster: heroPoster, label: 'Gravity Wave · Dreamcast', width: 576, height: 432 }}
           companion={{ src: '/video/hero/live-vmu.mp4', poster: '/video/hero/live-vmu.webp', label: 'Live VMU · Apple Watch', width: 416, height: 496 }}
           detail="Apple Watch VMU is a Plus feature in the App Store edition."
           actions={<>

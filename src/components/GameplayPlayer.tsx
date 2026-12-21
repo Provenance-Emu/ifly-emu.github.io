@@ -53,7 +53,7 @@ export default function GameplayPlayer({clip, label}: {clip: Clip; label: string
 
   return (
     <div className="relative overflow-hidden rounded-2xl bg-black" onPointerEnter={startPreview} onPointerLeave={stopPreview} onPointerCancel={stopPreview}>
-      <video ref={video} src={clip.src} onError={() => setFailedSource(clip.src)} muted playsInline preload="none" poster={clip.poster}
+      <video ref={video} src={clip.src} onError={() => setFailedSource(clip.src)} muted playsInline preload="none" data-poster={clip.poster}
         width={clip.width} height={clip.height} aria-label={label}
         className="block h-auto w-full" style={{aspectRatio: `${clip.width} / ${clip.height}`}}
         onPlay={() => setPlaying(true)} onPause={() => setPlaying(false)}

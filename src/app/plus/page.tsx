@@ -91,15 +91,12 @@ export default function PlusPage() {
             </Callout>
           </div>
 
-          {/* Pricing is genuinely undecided. `ProStore.swift` defines monthly,
-              yearly, AND lifetime product IDs, and which of them actually ship
-              is not settled — so this page must not claim a shape either. An
-              earlier draft said "one-time unlock, not a subscription"; that was
-              unsupported and is why this section states nothing but the fact. */}
           <div>
-            <h2 className="text-2xl font-bold text-white">Price</h2>
+            <h2 className="text-2xl font-bold text-white">U.S. App Store pricing</h2>
             <p className="mt-3 max-w-3xl text-base leading-relaxed text-gray-400">
-              Not announced yet.
+              iFly Plus costs $5.99 per month or $49.99 per year. For lifetime access,
+              pay $119.99 once. Prices vary by region. The App Store shows your local
+              price before you buy.
             </p>
           </div>
 

@@ -114,7 +114,7 @@ export default function IflyVsProvenancePage() {
               shader packs, HD texture packs, per-game tuning profiles, watermark-free clips, and
               unlimited Handoff on top of that. iFly is currently sideload-only (AltStore/SideStore),
               with an App Store release planned. Sideloaded and self-built copies include every Plus
-              feature at no cost. Plus purchases apply to the App Store build.
+              feature at no cost. The App Store build offers optional iFly Plus subscriptions and a one-time Lifetime purchase ($119.99 in the U.S.).
             </p>
           </div>
 

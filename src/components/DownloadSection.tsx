@@ -89,8 +89,7 @@ const DownloadSection: React.FC<DownloadSectionProps> = ({
           />
         </div>
         <p className="text-sm text-gray-400 mb-8">
-          Sideloaded and self-built copies include every Plus feature at no cost. Plus purchases
-          apply to the App Store build.
+          Sideloaded and self-built copies include every Plus feature at no cost. The App Store build offers optional iFly Plus subscriptions and a one-time Lifetime purchase ($119.99 in the U.S.).
         </p>
         {latest.length > 0 && (
           <div className="mb-6">

@@ -94,8 +94,7 @@ export default function DownloadsPage() {
               <Link href="/sources/" className="text-orange-400 link-inline">See all sideload sources.</Link>
             </p>
             <p className="text-sm text-gray-400 mt-2">
-              Sideloaded and self-built copies include every Plus feature at no cost. Plus purchases
-              apply to the App Store build.
+              Sideloaded and self-built copies include every Plus feature at no cost. The App Store build offers optional iFly Plus subscriptions and a one-time Lifetime purchase ($119.99 in the U.S.).
             </p>
           </div>
 

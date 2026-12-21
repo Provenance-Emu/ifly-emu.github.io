@@ -51,8 +51,7 @@ export default function SourcesPage() {
       <div className="container mx-auto px-4 py-16 md:py-24">
         <div className="max-w-4xl mx-auto space-y-6">
           <p className="text-sm leading-relaxed text-gray-400">
-            Sideloaded and self-built copies include every Plus feature at no cost. Plus purchases
-            apply to the App Store build.
+            Sideloaded and self-built copies include every Plus feature at no cost. The App Store build offers optional iFly Plus subscriptions and a one-time Lifetime purchase ($119.99 in the U.S.).
           </p>
 
           {sources.map((source, idx) => (

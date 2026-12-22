@@ -71,6 +71,15 @@ jobs:
       - name: Externalize and validate homepage scripts
         run: node scripts/externalize-home.mjs out
 
+      - name: Validate sitemap and prepare IndexNow
+        run: python3 .github/indexnow.py build out
+      - uses: actions/upload-artifact@v4
+        with:
+          name: indexnow-pages
+          path: indexnow-pages.json
+          retention-days: 2
+          overwrite: true
+
       - name: Upload artifact
         uses: actions/upload-pages-artifact@v5
         with:
@@ -110,6 +119,28 @@ jobs:
           fi
           gh api repos/Provenance-Emu/Provenance/dispatches \
             -f event_type=companion-release \
-            -F client_payload[app]=ifly \
+            -F "client_payload[app]=ifly" \
             && echo "Requested combined-feed refresh" \
             || echo "::warning::Combined-feed dispatch failed; it will self-heal on the next Provenance build."
+
+  indexnow:
+    needs: deploy
+    if: ${{ !cancelled() && needs.deploy.result == 'success' && github.ref == 'refs/heads/main' && github.event_name != 'pull_request' }}
+    permissions:
+      contents: read
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+          sparse-checkout: .github
+      - uses: actions/download-artifact@v4
+        with:
+          name: indexnow-pages
+      - uses: actions/cache@v4
+        with:
+          path: .indexnow/state.json
+          key: indexnow-v1-${{ github.run_id }}-${{ github.run_attempt }}
+          restore-keys: indexnow-v1-
+      - run: python3 .github/indexnow.py notify

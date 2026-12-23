@@ -14,8 +14,8 @@ export interface BuildVersion {
   platform: 'iOS' | 'tvOS';
   isBeta: boolean;
   betaNumber?: number;
-  /** Unique feed version for builds that share a marketing version (release builds). */
-  feedVersion?: string;
+  /** Display label only. Stores compare version and buildVersion with the IPA. */
+  marketingVersion?: string;
   /** GitHub release page for this build, when it was published as a release. */
   releaseURL?: string;
   /** Release notes as HTML, already sanitised by GitHub (see scripts/fetch-releases.mjs). */
@@ -180,6 +180,9 @@ interface ReleaseBuild {
   platform: 'iOS' | 'tvOS';
 }
 
+// These two iOS releases predate the deployment target increase (verified in Info.plist).
+const IOS_17_0_BUILDS = new Set(['1791436698', '1791610021']);
+
 /** Builds published as GitHub release assets; download links point at the assets. */
 function parseReleaseBuilds(): BuildVersion[] {
   if (!fs.existsSync(RELEASES_MANIFEST)) return [];
@@ -192,11 +195,10 @@ function parseReleaseBuilds(): BuildVersion[] {
       localizedDescription: `iFly ${b.version} (build ${b.build}) for ${b.platform}`,
       downloadURL: b.url,
       size: b.size,
-      minOSVersion: '17.0',
+      minOSVersion: b.platform === 'iOS' && !IOS_17_0_BUILDS.has(b.build) ? '17.4' : '17.0',
       platform: b.platform,
       isBeta: b.prerelease,
-      // Several builds share a marketing version, and stores need unique versions.
-      feedVersion: `${b.version}+${b.build}`,
+      marketingVersion: `${b.version}+${b.build}`,
       releaseURL: b.releaseURL,
       changelogHtml: b.changelogHtml || undefined,
     }));
@@ -245,7 +247,7 @@ export function generateAltStoreApp(
 
   return {
     name: 'iFly',
-    bundleIdentifier: 'com.provenance.ifly',
+    bundleIdentifier: 'com.joemattiello.iFly',
     developerName: 'Provenance Emu',
     subtitle: 'Dreamcast Emulator for iOS & tvOS',
     localizedDescription: `Experience classic Sega Dreamcast games on your iOS devices and Apple TV.
@@ -266,9 +268,8 @@ This is an early build of iFly optimized for iOS and tvOS devices.`,
     category: 'games',
     screenshots: screenshots('iphone').slice(0, 8).map((item) => `${baseURL}${item.jpg}`),
     versions: versions.map(v => ({
-      // Make beta versions unique by appending beta number to version string
-      // This prevents duplicate version errors when multiple betas share the same bundle version
-      version: v.feedVersion ?? (v.isBeta && v.betaNumber ? `${v.version}-beta${v.betaNumber}` : v.version),
+      version: v.version,
+      marketingVersion: v.marketingVersion ?? (v.isBeta && v.betaNumber ? `${v.version}-beta${v.betaNumber}` : undefined),
       buildVersion: v.buildVersion,
       date: v.date,
       localizedDescription: v.localizedDescription,

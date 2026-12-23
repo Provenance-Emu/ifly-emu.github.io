@@ -78,11 +78,17 @@ jobs:
           jq -e '
             .identifier == "com.provenance.ifly.source" and
             (.apps | length == 1) and
-            .apps[0].bundleIdentifier == "com.provenance.ifly" and
+            .apps[0].bundleIdentifier == "com.joemattiello.iFly" and
+            .featuredApps == [.apps[0].bundleIdentifier] and
             (.apps[0].versions | type == "array" and length > 0 and
-              all(.[]; .platform == "iOS" and (.version | strings | length > 0) and
+              (unique_by([.version, .buildVersion]) | length) == length and
+              all(.[]; .platform == "iOS" and
+                (.version | test("^[0-9]+([.][0-9]+)*$")) and
+                (.buildVersion | test("^[0-9]+$")) and
+                .minOSVersion == (if .buildVersion == "1791436698" or .buildVersion == "1791610021" then "17.0" else "17.4" end) and
                 (.downloadURL | startswith("https://") and endswith(".ipa"))))
           ' out/api/altstore > /dev/null
+          cmp out/api/altstore out/api/sidestore
 
       - uses: actions/upload-artifact@v4
         with:

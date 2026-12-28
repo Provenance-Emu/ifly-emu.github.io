@@ -90,7 +90,7 @@ jobs:
           ' out/api/altstore > /dev/null
           cmp out/api/altstore out/api/sidestore
 
-      - uses: actions/upload-artifact@v4
+      - uses: actions/upload-artifact@v7
         with:
           name: verified-feed
           path: out/api/altstore
@@ -100,7 +100,7 @@ jobs:
 
       - name: Validate sitemap and prepare IndexNow
         run: python3 .github/indexnow.py build out
-      - uses: actions/upload-artifact@v4
+      - uses: actions/upload-artifact@v7
         with:
           name: indexnow-pages
           path: indexnow-pages.json
@@ -145,7 +145,7 @@ jobs:
           else
             git switch --orphan feeds
           fi
-      - uses: actions/download-artifact@v4
+      - uses: actions/download-artifact@v8
         with:
           name: verified-feed
       - name: Mirror the deployed source for Provenance
@@ -189,14 +189,14 @@ jobs:
     runs-on: ubuntu-latest
     timeout-minutes: 20
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@v7
         with:
           persist-credentials: false
           sparse-checkout: .github
-      - uses: actions/download-artifact@v4
+      - uses: actions/download-artifact@v8
         with:
           name: indexnow-pages
-      - uses: actions/cache@v4
+      - uses: actions/cache@v6
         with:
           path: .indexnow/state.json
           key: indexnow-v1-${{ github.run_id }}-${{ github.run_attempt }}
